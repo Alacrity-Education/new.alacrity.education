@@ -65,25 +65,27 @@ export const getPublicMediaUrl = (url: string | null | undefined): string => {
 const DISPLAY_SIZES = ['xlarge', 'large', 'medium', 'small'] as const
 
 /**
- * URL to display an uploaded image at.
+ * URL to display an uploaded image at: the largest size Payload generated on
+ * upload (1920px wide at most), or the original when there are none (SVGs).
  *
- * The server build hands the original to Next's image optimiser, which
- * resizes it per request. The static export has no optimiser, so the original
- * itself would be served — camera files of 20–30 MB, which is too heavy for a
- * page and over Cloudflare Pages' 25 MiB file limit. There the largest size
- * Payload generated on upload (1920px wide at most) is used instead.
+ * Never the original when a size exists. Originals are camera files of 20–80
+ * MB. The static export has no optimiser, so it would serve them as they are,
+ * which is too heavy for a page and over Cloudflare Pages' 25 MiB file limit.
+ * The server build hands the URL to Next's image optimiser, which refuses any
+ * source over 50 MB ("upstream response is invalid", HTTP 413), so such an
+ * image never loaded there, and fetching 20 MB to make a 640px copy is slow.
+ * Using the same file on both also means the CMS preview shows exactly what
+ * the public site does.
  */
 export const getDisplayMediaUrl = (
   resource: Pick<Media, 'url' | 'sizes' | 'updatedAt'>,
 ): string => {
   let url = resource.url
-  if (IS_STATIC_EXPORT) {
-    for (const key of DISPLAY_SIZES) {
-      const sized = resource.sizes?.[key]?.url
-      if (sized) {
-        url = sized
-        break
-      }
+  for (const key of DISPLAY_SIZES) {
+    const sized = resource.sizes?.[key]?.url
+    if (sized) {
+      url = sized
+      break
     }
   }
   return getMediaUrl(url, resource.updatedAt)
