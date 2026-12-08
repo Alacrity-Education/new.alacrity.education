@@ -24,7 +24,13 @@ const is3DMedia = (media: MediaType): boolean =>
   ['model/gltf-binary', 'model/gltf+json'].includes(media.mimeType ?? '') ||
   /\.(glb|gltf)$/i.test(media.filename ?? '')
 
-export const HighImpactHero: React.FC<Page['hero']> = ({ links, media, richText, imageVariant }) => {
+export const HighImpactHero: React.FC<Page['hero']> = ({
+  links,
+  media,
+  richText,
+  imageVariant,
+  imageFit,
+}) => {
   const mediaObj = typeof media === 'object' && media !== null ? (media as MediaType) : null
   const is3D = mediaObj ? is3DMedia(mediaObj) : false
 
@@ -57,7 +63,7 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, media, richText,
   const className = media ? '' : 'justify-center'
   return (
     <Hero className={className}>
-      {media && <HeroImage media={media} imageVariant={imageVariant} />}
+      {media && <HeroImage media={media} imageVariant={imageVariant} imageFit={imageFit} />}
       <HeroText links={links} richText={richText} />
     </Hero>
   )
@@ -133,13 +139,17 @@ export const Links = ({ links } : {links:LinksType | null}) => {
 export const HeroImage = ({
   media,
   imageVariant,
+  imageFit,
 }: {
   media?: MediaType | number | null
   imageVariant?: Page['hero']['imageVariant']
+  imageFit?: Page['hero']['imageFit']
 }) => {
   if (!media && !(typeof media === 'object')) return null
 
   const isCircle = imageVariant === 'circle'
+  // Empty keeps each shape's fit from before the field existed.
+  const fit = imageFit ?? (isCircle ? 'contain' : 'cover')
 
   return (
     <div className="w-full lg:w-1/2 flex items-center justify-center px-0 sm:px-8 lg:px-20 xl:px-20 pt-2 sm:pt-0">
@@ -152,10 +162,9 @@ export const HeroImage = ({
         )}
         className="h-max w-full lg:h-full z-0 lg:w-max"
         imgClassName={cn(
-          'z-0 object-contain w-full  lg:h-full lg:w-full',
-          isCircle
-            ? 'aspect-square md:scale-150 object-center'
-            : 'aspect-[1.5] rounded-box object-cover ',
+          'z-0 w-full lg:h-full lg:w-full object-center',
+          fit === 'contain' ? 'object-contain' : 'object-cover',
+          isCircle ? 'aspect-square md:scale-150' : 'aspect-[1.5] rounded-box',
         )}
         priority
         resource={media}

@@ -221,6 +221,10 @@ export interface Page {
     media?: (number | null) | Media;
     imageVariant?: ('rectangle' | 'circle') | null;
     mediaFit?: ('cover' | 'contain') | null;
+    /**
+     * Cover fills the frame and may crop the image; contain shows all of it. Leave empty for the shape’s default: contain for a circle, cover for a rectangle.
+     */
+    imageFit?: ('cover' | 'contain') | null;
   };
   layout: (
     | CallToActionBlock
@@ -1411,6 +1415,10 @@ export interface PagesT {
     media?: (number | null) | Media;
     imageVariant?: ('rectangle' | 'circle') | null;
     mediaFit?: ('cover' | 'contain') | null;
+    /**
+     * Cover fills the frame and may crop the image; contain shows all of it. Leave empty for the shape’s default: contain for a circle, cover for a rectangle.
+     */
+    imageFit?: ('cover' | 'contain') | null;
   };
   layout?:
     | (
@@ -1757,6 +1765,7 @@ export interface PagesSelect<T extends boolean = true> {
         media?: T;
         imageVariant?: T;
         mediaFit?: T;
+        imageFit?: T;
       };
   layout?:
     | T
@@ -2525,6 +2534,7 @@ export interface PagesTSelect<T extends boolean = true> {
         media?: T;
         imageVariant?: T;
         mediaFit?: T;
+        imageFit?: T;
       };
   layout?:
     | T

@@ -24,6 +24,7 @@ import * as migration_20261015_234500_card_title_description_rich_text from './2
 import * as migration_20261017_140000_footer_tiktok from './20261017_140000_footer_tiktok';
 import * as migration_20261018_120000_card_block_single_array from './20261018_120000_card_block_single_array';
 import * as migration_20261110_120000_card_show_link from './20261110_120000_card_show_link';
+import * as migration_20261209_120000_hero_image_fit from './20261209_120000_hero_image_fit';
 
 export const migrations = [
   {
@@ -155,5 +156,10 @@ export const migrations = [
     up: migration_20261110_120000_card_show_link.up,
     down: migration_20261110_120000_card_show_link.down,
     name: '20261110_120000_card_show_link'
+  },
+  {
+    up: migration_20261209_120000_hero_image_fit.up,
+    down: migration_20261209_120000_hero_image_fit.down,
+    name: '20261209_120000_hero_image_fit'
   },
 ];

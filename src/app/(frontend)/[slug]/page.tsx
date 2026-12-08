@@ -92,7 +92,13 @@ export default async function Page({ params: paramsPromise }: Args) {
       {bgUrl && <PageBackground url={bgUrl} opacity={background?.opacity ?? 10} />}
 
       <RenderHero hero={hero} />
-      <RenderBlocks blocks={layout} />
+      {/* The hero is a positioned layer (`relative z-0`) and its image may
+          spill past its bottom edge (the circle shape scales it 150%). Unless
+          the blocks are a layer above it, that overflow paints over the first
+          section's text and photos. */}
+      <div className="relative z-10">
+        <RenderBlocks blocks={layout} />
+      </div>
     </article>
     </PageTransition>
   )

@@ -104,6 +104,26 @@ export const hero: Field = {
         condition: (_, { media, type } = {}) => Boolean(media) && type === 'mediumImpact',
       },
     },
+    {
+      // The high impact and slide heroes' fit. Not `mediaFit`: that field
+      // defaults to cover and so holds "cover" on every hero ever saved,
+      // circles included, which render as contain. Reading it here would
+      // crop every existing circle image. Empty means the shape's own fit.
+      name: 'imageFit',
+      type: 'select',
+      label: 'Image Fit',
+      options: [
+        { label: 'Object cover', value: 'cover' },
+        { label: 'Object contain', value: 'contain' },
+      ],
+      admin: {
+        condition: (_, { media, type } = {}) =>
+          Boolean(media) && ['highImpact', 'slide'].includes(type),
+        description:
+          'Cover fills the frame and may crop the image; contain shows all of it. Leave empty for the shape’s default: contain for a circle, cover for a rectangle.',
+        isClearable: true,
+      },
+    },
   ],
   label: false,
 }
